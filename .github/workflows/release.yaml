@@ -161,7 +161,7 @@ jobs:
 
   publish:
     # Tag pushes only: a workflow_dispatch run stops after the smoke legs.
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: [plan, build, smoke]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
