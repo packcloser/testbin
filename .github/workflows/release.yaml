@@ -150,7 +150,6 @@ jobs:
           bash cscoreflac/smoke.sh "unpacked/cscoreflac-${PLATFORM}" "${flac}"
           bash erofs/smoke.sh "unpacked/erofs-${PLATFORM}"
           bash xz/smoke.sh "unpacked/xz-${PLATFORM}"
-          bash graphviz/smoke.sh "unpacked/graphviz-${PLATFORM}"
           # hadolint is not built for windows.
           case "${PLATFORM}" in
             linux-* | darwin-arm64) bash hadolint/smoke.sh "unpacked/hadolint-${PLATFORM}" ;;

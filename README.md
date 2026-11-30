@@ -16,13 +16,15 @@ other uses, or covered by any compatibility promise.
 | [`cscoreflac/`](cscoreflac/) | `cscoreflac`, a FLAC decoder on CSCore's | [filoe/cscore](https://github.com/filoe/cscore) |
 | [`erofs/`](erofs/) | `mkfs.erofs`, `fsck.erofs` (not windows) | [erofs/erofs-utils](https://github.com/erofs/erofs-utils), with [lz4](https://github.com/lz4/lz4) and [libdeflate](https://github.com/ebiggers/libdeflate) |
 | [`xz/`](xz/) | `xz` | [tukaani-project/xz](https://github.com/tukaani-project/xz) |
-| [`graphviz/`](graphviz/) | `dot` | [graphviz](https://gitlab.com/graphviz/graphviz), with [expat](https://github.com/libexpat/libexpat) |
 | [`hadolint/`](hadolint/) | `hadolint` (linux and macOS arm64; a GPL-3 binary, published to be run by tests and linked by nothing) | [hadolint/hadolint](https://github.com/hadolint/hadolint), at a commit, not a release |
 | [`claxon/`](claxon/) | `claxon`, a FLAC decoder on Claxon | [ruuda/claxon](https://github.com/ruuda/claxon) |
 | [`symphonia/`](symphonia/) | `symphonia`, a FLAC decoder on Symphonia | [pdeljanov/Symphonia](https://github.com/pdeljanov/Symphonia) |
 
 Each tool's directory holds its build script and anything the build needs beside the upstream
 sources, and states the upstream licence its sources, patches and binaries are under.
+
+Graphviz's `dot` was built here through v0.5.2. It is built by
+[packcloser/graphviz](https://github.com/packcloser/graphviz) now.
 
 ## How the builds work
 
@@ -81,7 +83,7 @@ notes link it, and the patches a tool's directory applies, at the release's tag.
 ```sh
 just build              # every tool, every platform, into .build/dist
 just build-group xz     # the named tools, every platform (the workflows build one group of tools a runner)
-just flac darwin-arm64  # one tool, the given platforms (also: just drflac, flake, erofs, xz, graphviz, claxon, symphonia …)
+just flac darwin-arm64  # one tool, the given platforms (also: just drflac, flake, erofs, xz, claxon, symphonia …)
 just test               # each tool for this host, then run on it
 just converge           # rewrite the NuGet lock files, after a .NET SDK, CSCore or CUETools bump
 ```
