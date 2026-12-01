@@ -64,6 +64,137 @@ build-matrix:
     done
     printf ']\n'
 
+# The release lane is limen's (limen-release-matrix.yaml, book/releasing.md):
+# it asks the four recipes below what to build, where, and how to try it, and
+# goreleaser (.release-go.yaml) checksums, signs and publishes what they made.
+
+# What a release builds and on which runner, and what it then runs and where:
+# one build leg a group, named by its tools with a dot between them
+# (flac.microflac), and for a group of native_groups one a platform it is
+# built on, the platform last (hadolint.linux-arm64); one smoke leg a
+# platform. No archive's name carries a version, so the one given is not read.
+release-plan *version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    IFS='|' read -r -a groups <<< "{{ build_groups }}"
+    IFS='|' read -r -a native <<< "{{ native_groups }}"
+    printf '{"build":['
+    sep=""
+    for group in "${groups[@]}"; do
+        printf '%s{"leg":"%s","runner":"ubuntu-24.04"}' "${sep}" "${group// /.}"
+        sep=","
+    done
+    for group in "${native[@]}"; do
+        printf '%s{"leg":"%s.linux-amd64","runner":"ubuntu-24.04"}' "${sep}" "${group// /.}"
+        sep=","
+        printf '%s{"leg":"%s.linux-arm64","runner":"ubuntu-24.04-arm"}' "${sep}" "${group// /.}"
+        printf '%s{"leg":"%s.darwin-arm64","runner":"macos-15"}' "${sep}" "${group// /.}"
+    done
+    printf '],"smoke":['
+    printf '{"leg":"linux-amd64","runner":"ubuntu-24.04"},'
+    printf '{"leg":"linux-arm64","runner":"ubuntu-24.04-arm"},'
+    printf '{"leg":"darwin-arm64","runner":"macos-15"},'
+    printf '{"leg":"windows-amd64","runner":"windows-2025"},'
+    printf '{"leg":"windows-arm64","runner":"windows-11-arm"}'
+    printf ']}\n'
+
+# Build one leg of a release, a group's tools, and write their archives under
+# .build/assets/, each with its SBOM beside it: an SPDX JSON document by syft
+# from the toolset, as limen's signing and provenance policy asks. A native
+# group's leg ends in the platform its runner is of, which the tool's own
+# recipe builds and no other.
+[positional-arguments]
+release-build leg *version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    IFS='.' read -r -a tools <<< "$1"
+    last=$((${#tools[@]} - 1))
+    case " {{ platforms }} " in
+        *" ${tools[${last}]} "*)
+            [ "${tools[${last}]}" = "$(just _host-platform)" ] ||
+                { echo "release-build: $1 is built on a ${tools[${last}]} runner, this one is $(just _host-platform)" >&2; exit 1; }
+            unset "tools[${last}]"
+            ;;
+    esac
+    rm -rf "${LIMEN_BUILD}/dist"
+    just build-group "${tools[@]}"
+    mkdir -p "${LIMEN_BUILD}/assets"
+    for archive in "${LIMEN_BUILD}"/dist/*.tar.gz; do
+        name=${archive##*/}
+        mv "${archive}" "${LIMEN_BUILD}/assets/${name}"
+        SYFT_CHECK_FOR_APP_UPDATE=false SYFT_FILE_METADATA_CATALOGER_ENABLED=true \
+            syft scan "file:${LIMEN_BUILD}/assets/${name}" --source-name "${name}" -o "spdx-json=${LIMEN_BUILD}/assets/${name}.sbom.json"
+    done
+
+# Run what a release's build legs made, gathered under .build/assets/, on
+# this runner: the leg names the platform whose archives are unpacked, every
+# tool's, and each tool run as its own smoke runs it. A binary that
+# cross-compiled is not yet a binary that works.
+[positional-arguments]
+release-smoke leg *version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    platform="$1"
+    unpacked="${LIMEN_BUILD}/smoke"
+    rm -rf "${unpacked}"
+    mkdir -p "${unpacked}"
+    for tool in $(just _release-tools "${platform}"); do
+        archive="${LIMEN_BUILD}/assets/${tool}-${platform}.tar.gz"
+        [ -f "${archive}" ] || { echo "release-smoke: no ${tool} archive for ${platform} under .build/assets/" >&2; exit 1; }
+        tar -xzf "${archive}" -C "${unpacked}"
+    done
+    flac="${unpacked}/flac-${platform}"
+    for tool in $(just _release-tools "${platform}"); do
+        case "${tool}" in
+            flac | erofs | xz | hadolint) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" ;;
+            *) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" "${flac}" ;;
+        esac
+    done
+
+# goreleaser's before hook: what it is handed is the whole release and
+# nothing else, an archive for every tool and platform it is built for, each
+# with an SBOM that names it.
+[positional-arguments]
+verify-assets version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fail() { echo "verify-assets: $*" >&2; exit 1; }
+    want=0
+    set -- {{ platforms }}
+    for platform in "$@"; do
+        for tool in $(just _release-tools "${platform}"); do
+            archive="${LIMEN_BUILD}/assets/${tool}-${platform}.tar.gz"
+            [ -s "${archive}" ] || fail "${archive##*/} is missing"
+            [ -s "${archive}.sbom.json" ] || fail "${archive##*/}.sbom.json is missing"
+            [ "$(jq -r .name "${archive}.sbom.json")" = "${archive##*/}" ] ||
+                fail "${archive##*/}.sbom.json is not an SBOM of ${archive##*/}"
+            want=$((want + 2))
+        done
+    done
+    count=$(find "${LIMEN_BUILD}/assets" -mindepth 1 -maxdepth 1 | wc -l | tr -d ' ')
+    [ "${count}" = "${want}" ] || fail ".build/assets holds ${count} entries, want ${want}: the archives and their SBOMs"
+    echo "verify-assets: ${want} assets, the whole release"
+
+# goreleaser's before hook: the release notes' source section, where
+# .release-go.yaml's footer reads it.
+release-footer:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    mkdir -p "${LIMEN_BUILD}"
+    just release-notes > "${LIMEN_BUILD}/release-footer.md"
+
+# The tools a release carries for a platform: every tool of build_groups,
+# and those of native_groups where they are built, which is not windows.
+_release-tools platform:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tools="{{ replace(build_groups, "|", " ") }}"
+    case '{{ platform }}' in
+        windows-*) ;;
+        *) tools="${tools} {{ replace(native_groups, "|", " ") }}" ;;
+    esac
+    echo "${tools}"
+
 # Build flac and metaflac for the given platforms (os-arch), each archived with
 # flac's licence notices into $LIMEN_BUILD/dist/flac-<platform>.tar.gz.
 flac +targets: (_fetch "flac")

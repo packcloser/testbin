@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+# goreleaser builds nothing here (limen's book/releasing.md, the matrix lane):
+# the lane's build legs run `just release-build <leg>` and gather what they
+# wrote under .build/assets/, the archives and their SBOMs; its publish job
+# runs `just do release --ci`, which verifies that the set is whole
+# (`just verify-assets`), writes checksums.txt over it, signs that keyless and
+# publishes. A dry run ends in `just do release --local --dry-run`.
+version: 2
+
+project_name: testbin
+
+# limen's model: under .build/, covered by the canonical .gitignore.
+dist: .build/release
+
+before:
+  hooks:
+    - just verify-assets {{ .Version }}
+    - just release-footer
+
+# No Go build: the assets are the build legs'.
+builds:
+  - id: no-go-build
+    skip: true
+
+snapshot:
+  # No asset's name carries a version, so a dry run needs none to find them.
+  version_template: 0.0.0-dev
+
+# The archives are extra files, not goreleaser archives: each SBOM is made
+# beside its archive by `release-build`.
+archives: []
+
+checksum:
+  name_template: checksums.txt
+  extra_files:
+    - glob: .build/assets/*
+
+signs:
+  - cmd: just
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - do
+      - release-sign
+      - "${artifact}"
+      - "${signature}"
+
+release:
+  extra_files:
+    - glob: .build/assets/*
+  prerelease: auto
+  replace_existing_artifacts: true
+  # What the binaries are built from, written by the
+  # release-footer hook.
+  footer: '{{ mustReadFile ".build/release-footer.md" }}'
+
+changelog:
+  use: github-native
