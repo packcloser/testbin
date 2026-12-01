@@ -14,7 +14,7 @@ platforms := "linux-amd64 linux-arm64 darwin-arm64 windows-amd64 windows-arm64"
 # side, one runner a group, `|` between groups. The tools of a group share a
 # toolchain to fetch (the .NET SDK, the Rust toolchain) or are too small for
 # a runner of their own. A tool missing here is built by nothing.
-build_groups := "flac microflac drflac foxenflac|xz erofs|flake cscoreflac|claxon symphonia"
+build_groups := "flac microflac drflac foxenflac|xz erofs|flake cscoreflac|claxon symphonia|ffmpeg"
 
 # The tools no runner cross-compiles, in groups as above: each is built on a
 # runner of every architecture it has a platform for, for that runner's own
@@ -25,7 +25,7 @@ native_groups := "hadolint"
 lint: do::lint::default do::lint::rust::default do::lint::converge
 fix: do::fix::default do::fix::rust::default
 # Each tool built for this host and run on it.
-test: flac-test drflac-test foxenflac-test microflac-test cscoreflac-test flake-test erofs-test xz-test claxon-test symphonia-test
+test: flac-test drflac-test foxenflac-test microflac-test cscoreflac-test flake-test erofs-test xz-test claxon-test symphonia-test ffmpeg-test
 security: do::security::default
 
 # Build every tool for every platform into $LIMEN_BUILD/dist; of the native
@@ -146,7 +146,7 @@ release-smoke leg *version:
     flac="${unpacked}/flac-${platform}"
     for tool in $(just _release-tools "${platform}"); do
         case "${tool}" in
-            flac | erofs | xz | hadolint) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" ;;
+            flac | erofs | xz | hadolint | ffmpeg) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" ;;
             *) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" "${flac}" ;;
         esac
     done
@@ -448,6 +448,59 @@ xz-test:
     platform=$(just _host-platform)
     just xz "${platform}"
     xz/smoke.sh "${LIMEN_BUILD}/xz/${platform}/bin"
+
+# Build ffmpeg and ffprobe (FFmpeg, with LAME, libvorbis on libogg and
+# libopus compiled in; LGPL, no GPL part) for the given platforms, archived
+# with the five projects' licences and the notice FFmpeg's asks of a
+# distribution of executables into $LIMEN_BUILD/dist/ffmpeg-<platform>.tar.gz.
+ffmpeg +targets: (_fetch "ffmpeg") (_fetch "lame") (_fetch "libogg") (_fetch "libvorbis") (_fetch "opus")
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export ZIG_GLOBAL_CACHE_DIR="${LIMEN_BUILD}/zig/global" ZIG_LOCAL_CACHE_DIR="${LIMEN_BUILD}/zig/local"
+    src="${LIMEN_BUILD}/src"
+    ffmpeg="${src}/ffmpeg-$(limen pins get ffmpeg version)"
+    lame="${src}/lame-$(limen pins get lame version)"
+    ogg="${src}/libogg-$(limen pins get libogg version)"
+    vorbis="${src}/libvorbis-$(limen pins get libvorbis version)"
+    opus="${src}/opus-$(limen pins get opus version)"
+    mkdir -p "${LIMEN_BUILD}/dist"
+    set -- {{ targets }}
+    for platform in "$@"; do
+        out="${LIMEN_BUILD}/ffmpeg/${platform}"
+        rm -rf "${out}"
+        ffmpeg/build.sh "${ffmpeg}" "${lame}" "${ogg}" "${vorbis}" "${opus}" "$(just _zig-target "${platform}")" "${out}"
+        x=""
+        case "${platform}" in windows-*) x=".exe" ;; esac
+        name="ffmpeg-${platform}"
+        stage="${LIMEN_BUILD}/stage/${name}"
+        rm -rf "${stage}"
+        mkdir -p "${stage}"
+        cp "${out}/bin/ffmpeg${x}" "${out}/bin/ffprobe${x}" "${stage}/"
+        cp "${ffmpeg}/LICENSE.md" "${stage}/LICENSE.md"
+        cp "${ffmpeg}/COPYING.LGPLv2.1" "${stage}/COPYING.LGPLv2.1"
+        cp "${lame}/COPYING" "${stage}/COPYING.lame"
+        cp "${ogg}/COPYING" "${stage}/COPYING.libogg"
+        cp "${vorbis}/COPYING" "${stage}/COPYING.libvorbis"
+        cp "${opus}/COPYING" "${stage}/COPYING.opus"
+        cp ffmpeg/NOTICE "${stage}/NOTICE"
+        scripts/archive.sh "${LIMEN_BUILD}/stage" "${name}" "${LIMEN_BUILD}/dist"
+    done
+
+# Build ffmpeg and ffprobe for this host and run them through what their
+# consumers run. Not on a windows host: the five build systems need make,
+# which a windows runner's shell has not; the windows programs are
+# cross-built on linux like every other, and run on windows by the release's
+# smoke legs.
+ffmpeg-test:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    platform=$(just _host-platform)
+    case "${platform}" in
+        windows-*) echo "ffmpeg: not built on ${platform}, nothing to run"; exit 0 ;;
+        *) ;;
+    esac
+    just ffmpeg "${platform}"
+    ffmpeg/smoke.sh "${LIMEN_BUILD}/ffmpeg/${platform}/bin" "$(limen pins get ffmpeg version)"
 
 # Build claxon (a FLAC decoder on the Claxon crate) for the given platforms
 # through limen's Rust lane, archived with Claxon's licence and this
@@ -774,6 +827,14 @@ release-notes:
     echo "  hadolint/cabal.project.freeze, the alpine packages of hadolint/apk-linked), and this repository's"
     echo "  hadolint/ at this release's tag builds it again, to the same bytes for as long as Alpine serves the"
     echo "  packages hadolint/apk.lock names"
+    echo "- FFmpeg $(limen pins get ffmpeg version): $(limen pins get ffmpeg url), an LGPL build (no GPL part),"
+    echo "  statically linked with LAME $(limen pins get lame version): $(limen pins get lame url),"
+    echo "  libogg $(limen pins get libogg version): $(limen pins get libogg url),"
+    echo "  libvorbis $(limen pins get libvorbis version): $(limen pins get libvorbis url)"
+    echo "  and libopus $(limen pins get opus version): $(limen pins get opus url);"
+    echo "  this repository's ffmpeg/build.sh at this release's tag configures and builds the five again."
+    echo "  This software is based in part on the work of the Independent JPEG Group (three files of"
+    echo "  FFmpeg's libavcodec, taken from libjpeg and unchanged here)"
     echo "- Claxon $(just _crate-version claxon): https://static.crates.io/crates/claxon/claxon-$(just _crate-version claxon).crate"
     echo "- Symphonia $(just _crate-version symphonia) and the crates it links, each from crates.io at the version and"
     echo "  checksum Cargo.lock records: $(just _crate-closure testbin-symphonia | tr '\n' ' ')"

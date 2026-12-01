@@ -245,3 +245,62 @@ pins:
       version: 3.18.2.0
       source: 5db4510e8a981dbecc5667ad8c6e8f6e34525da3f69ca8280a2fba254b0a802d
       sha256: d91f76cf9539d927205858c42d0c1fe3868dea89f54a5dd6151f9c3fdd56f21f
+  # FFmpeg's release tarball, held to the signature upstream publishes beside
+  # it: the release signing key, by the fingerprint the project gives at
+  # https://ffmpeg.org/download.html. The key's URL is transport, the
+  # fingerprint the trust.
+  - name: ffmpeg
+    renovate: github-tags FFmpeg/FFmpeg
+    extract-version: ^n(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)$
+    version: "9.1"
+    url: https://ffmpeg.org/releases/ffmpeg-${version}.tar.xz
+    verify: pgp-detached https://ffmpeg.org/releases/ffmpeg-${version}.tar.xz.asc https://ffmpeg.org/ffmpeg-devel.asc FCF986EA15E6E293A5644F10B4322F04D67658D8
+    digest:
+      version: 9.1
+      source: 043a3bcf7c44dac097fe71b7b75a8a3816b3602959dfc65fdf94d3c08550a726
+      sha256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+  # The encoders FFmpeg has none of its own for, each compiled into ffmpeg.
+  # LAME (MP3) publishes on SourceForge alone, with no signature or checksum:
+  # TLS is the whole guarantee, and a bump is made by hand.
+  - name: lame
+    renovate: manual
+    version: "4.0"
+    url: https://downloads.sourceforge.net/project/lame/lame/${version}/lame-${version}.tar.gz
+    verify: download
+    digest:
+      version: 4.0
+      source: f8337a157ef412701f0fde6083f4eee72b9efa49b803e5bd150240be6aa3b3ca
+      sha256: 3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+  # libogg and libvorbis (Vorbis): xiph's release tarballs, as flac's.
+  - name: libogg
+    renovate: github-releases xiph/ogg
+    extract-version: ^v(?<version>[0-9]+\.[0-9]+\.[0-9]+)$
+    version: 1.3.6
+    url: https://github.com/xiph/ogg/releases/download/v${version}/libogg-${version}.tar.xz
+    verify: download
+    digest:
+      version: 1.3.6
+      source: fb274c101db7133267259e3885e59098061325ea2e0f354f4e30809a7a6e8ec7
+      sha256: 5c8253428e181840cd20d41f3ca16557a9cc04bad4a3d04cce84808677fa1061
+  - name: libvorbis
+    renovate: github-releases xiph/vorbis
+    extract-version: ^v(?<version>[0-9]+\.[0-9]+\.[0-9]+)$
+    version: 1.3.7
+    url: https://github.com/xiph/vorbis/releases/download/v${version}/libvorbis-${version}.tar.xz
+    verify: download
+    digest:
+      version: 1.3.7
+      source: 0f0c6ce9e82bb56c4b027964da9bbd2e77acab3afc315e63dea50ef67bc36ffa
+      sha256: b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b
+  # libopus (Opus): xiph's release tarball, which GitHub's releases stopped
+  # carrying after 1.5.2 and its tag tarball is not (no version file).
+  - name: opus
+    renovate: github-tags xiph/opus
+    extract-version: ^v(?<version>[0-9]+\.[0-9]+(\.[0-9]+)?)$
+    version: 1.6.1
+    url: https://downloads.xiph.org/releases/opus/opus-${version}.tar.gz
+    verify: download
+    digest:
+      version: 1.6.1
+      source: 7db9bac83b5582309689ca0d417be57eb5ea771a03d70f0cbeb0ed69b97f009c
+      sha256: 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1
