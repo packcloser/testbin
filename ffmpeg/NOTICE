@@ -1,0 +1,11 @@
+ffmpeg and ffprobe are built from FFmpeg (https://ffmpeg.org), under the
+GNU Lesser General Public License version 2.1 or later (COPYING.LGPLv2.1,
+LICENSE.md), and linked statically with LAME (COPYING.lame), libogg
+(COPYING.libogg), libvorbis (COPYING.libvorbis) and libopus (COPYING.opus).
+The release that carries this archive names each source and the script that
+builds the two programs from them again.
+
+This software is based in part on the work of the Independent JPEG Group:
+FFmpeg's libavcodec/jfdctfst.c, libavcodec/jfdctint_template.c and
+libavcodec/jrevdct.c are taken from libjpeg and compiled in, as FFmpeg
+distributes them, with no change made here.
