@@ -47,24 +47,21 @@ jobs:
         name: The build groups
         shell: bash
         run: echo "groups=$(just build-matrix)" >> "$GITHUB_OUTPUT"
-      # release.yaml restores nothing from a cache. Its own guard sees the
-      # checkout and $LIMEN_BUILD; the tools hermetic installs live under
-      # $HOME, out of its sight. What holds there is this: release.yaml uses
-      # these actions and no other, and setup-hermetic uses none.
+      # A release restores nothing from a cache. release.yaml is limen's
+      # caller of the matrix lane, which restores none and starts each build
+      # leg on a guard that sees the checkout and $LIMEN_BUILD; the tools
+      # hermetic installs live under $HOME, out of that guard's sight. What
+      # holds there is this: release.yaml uses the lane and nothing else, and
+      # setup-hermetic uses no action.
       - name: The release uses no cache action
         shell: bash
         run: |
           export LC_ALL=C
-          allowed=$(printf '%s\n' \
-            ./.github/actions/setup-hermetic \
-            actions/attest-build-provenance \
-            actions/checkout \
-            actions/download-artifact \
-            actions/upload-artifact | sort)
+          allowed=farcloser/limen/.github/workflows/limen-release-matrix.yaml
           # The key as YAML may spell it: quoted, blanks before the colon.
           key="[\"']?uses[\"']?[[:space:]]*:[[:space:]]*"
           used=$(grep -oE "${key}[^@[:space:]]+" .github/workflows/release.yaml | sed -E "s/^${key}//" | sort -u)
-          other=$(comm -13 <(echo "${allowed}") <(echo "${used}"))
+          other=$(printf '%s\n' "${used}" | grep -vxF "${allowed}" || true)
           # The whole directory, whatever the action's file is called.
           if [ ! -f .github/actions/setup-hermetic/action.yaml ]; then
             echo "::error::.github/actions/setup-hermetic/action.yaml is not there: this check reads it"
@@ -72,7 +69,7 @@ jobs:
           fi
           nested=$(grep -rnE "${key}" .github/actions/setup-hermetic || true)
           if [ -n "${other}${nested}" ]; then
-            echo "::error::a release is built with no cache: release.yaml may use the listed actions alone, and setup-hermetic none; found:"
+            echo "::error::a release is built with no cache: release.yaml may use limen's matrix lane alone, and setup-hermetic no action; found:"
             printf '%s\n' "${other}" "${nested}"
             exit 1
           fi
