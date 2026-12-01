@@ -60,7 +60,8 @@ jobs:
           allowed=farcloser/limen/.github/workflows/limen-release-matrix.yaml
           # The key as YAML may spell it: quoted, blanks before the colon.
           key="[\"']?uses[\"']?[[:space:]]*:[[:space:]]*"
-          used=$(grep -oE "${key}[^@[:space:]]+" .github/workflows/release.yaml | sed -E "s/^${key}//" | sort -u)
+          # Its comments speak of the key ("the uses: reference"); they use nothing.
+          used=$(grep -vE '^[[:space:]]*#' .github/workflows/release.yaml | grep -oE "${key}[^@[:space:]]+" | sed -E "s/^${key}//" | sort -u)
           other=$(printf '%s\n' "${used}" | grep -vxF "${allowed}" || true)
           # The whole directory, whatever the action's file is called.
           if [ ! -f .github/actions/setup-hermetic/action.yaml ]; then
