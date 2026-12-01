@@ -63,14 +63,17 @@ Graphviz's `dot` was built here through v0.5.2. It is built by
 
 ## Using a build
 
-A release (`vX.Y.Z`) carries `<tool>-<os>-<arch>.tar.gz` per tool and platform,
-`checksums.txt`, and a GitHub build provenance attestation over every asset
-(`gh attestation verify <asset> --repo packcloser/testbin`). The archive is the contract: it
+A release (`vX.Y.Z`) carries `<tool>-<os>-<arch>.tar.gz` per tool and platform, an SPDX SBOM
+beside each (`<archive>.sbom.json`), `checksums.txt` over those, `checksums.txt.sigstore.json`,
+cosign's keyless signature over it, and a GitHub build provenance attestation, signed by limen's
+release lane, which this repository's release workflow calls
+(`gh attestation verify <asset> --repo packcloser/testbin --signer-workflow farcloser/limen/.github/workflows/limen-release-matrix.yaml --source-ref refs/tags/vX.Y.Z`).
+The archive is the contract: it
 holds one directory of its own name, with the tool's binaries (`.exe` on windows) and the
 licence notices of what they are built from. Its name carries no upstream version, so a
 consumer's pin moves with the tag alone: a repository consumes a tool through its `pins.yaml`,
 one entry per platform its tests run on, with
-`verify: github-attestation packcloser/testbin packcloser/testbin/.github/workflows/release.yaml`,
+`verify: github-attestation packcloser/testbin farcloser/limen/.github/workflows/limen-release-matrix.yaml`,
 and a recipe that fetches the host's archive, checks it against the pinned sha256 and puts the
 binary on the PATH its tests see, under the name the tests expect. Which upstream version a
 release carries is in its notes: the corresponding source of each tool's binaries is upstream's
