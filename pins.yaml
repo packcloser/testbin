@@ -95,9 +95,9 @@ pins:
     url: https://github.com/ebiggers/libdeflate/archive/refs/tags/v${version}.tar.gz
     verify: download
     digest:
-      version: 1.26
-      source: 50e178e9b7d5597ad5fe119498a010e9559d7d7324457daea9752677327b6daf
-      sha256: bba03fffc5538576213675ce6968fcff6ce2e67d82e4d5febea2d05f9f13cf85
+      version: 1.27
+      source: 0434ead5ed922a56cea4fe0db4d0a3627985f162e1037892da4d1a16ada70ae5
+      sha256: ba2050017be82bac2b18b0bb0e27f1991fc2365cbe5ad5582e05371c617ab1cb
   # XZ Utils' release tarball, held to the signature upstream publishes
   # beside it: Lasse Collin's key, by the fingerprint the project gives at
   # https://tukaani.org/contact.html. The key's URL is transport, the
