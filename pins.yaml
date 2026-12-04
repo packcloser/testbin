@@ -91,7 +91,7 @@ pins:
   - name: libdeflate
     renovate: github-tags ebiggers/libdeflate
     extract-version: ^v(?<version>[0-9]+\.[0-9]+)$
-    version: "1.26"
+    version: 1.27
     url: https://github.com/ebiggers/libdeflate/archive/refs/tags/v${version}.tar.gz
     verify: download
     digest:
