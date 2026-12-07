@@ -79,7 +79,7 @@ liblzma=(
   simple/arm64 simple/sparc simple/riscv
 )
 # The tuklib helpers liblzma carries, under its own symbol prefix.
-liblzma_tuklib=(tuklib_physmem tuklib_cpucores)
+liblzma_tuklib=(tuklib_physmem tuklib_cpucores tuklib_cgroup)
 # src/xz/Makefile.am's sources, with the tuklib helpers the program carries.
 xz=(
   args coder file_io hardware main message mytime options sandbox signals
