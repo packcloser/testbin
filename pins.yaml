@@ -109,9 +109,9 @@ pins:
     url: https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz
     verify: pgp-detached https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz.sig https://tukaani.org/misc/lasse_collin_pubkey.txt 3690C240CE51B4670D30AD1C38EE757D69184620
     digest:
-      version: 5.8.4
-      source: 904c37b2e9567231d562ae570882d6d5d4de14c216c67d4ef1cc78d95d397926
-      sha256: 4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b
+      version: 5.8.5
+      source: b865bc5bcbb9ab03526d895551b3724f35ea0022fb7fb6e008170bbb12e5c86a
+      sha256: 753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
   # CSCore's last release tag; its FLAC decoder is compiled from the tag
   # tarball into cscoreflac, the rest of the library left out.
   - name: cscore
