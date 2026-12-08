@@ -105,7 +105,7 @@ pins:
   - name: xz
     renovate: github-releases tukaani-project/xz
     extract-version: ^v(?<version>[0-9]+\.[0-9]+\.[0-9]+)$
-    version: 5.8.4
+    version: 5.8.5
     url: https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz
     verify: pgp-detached https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz.sig https://tukaani.org/misc/lasse_collin_pubkey.txt 3690C240CE51B4670D30AD1C38EE757D69184620
     digest:
