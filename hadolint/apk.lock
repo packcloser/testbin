@@ -36,8 +36,8 @@ libbz2-1.0.8-r6
 libcrypto3-3.5.9-r0
 libcurl-8.23.0-r0
 libexpat-2.11.0-r0
-libffi-3.8.2-r0
-libffi-dev-3.8.2-r0
+libffi-3.8.3-r0
+libffi-dev-3.8.3-r0
 libformw-6.6_p20260516-r0
 libgcc-15.2.0-r5
 libgcc-static-15.2.0-r5
