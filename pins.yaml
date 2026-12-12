@@ -133,45 +133,45 @@ pins:
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/${version}/dotnet-sdk-${version}-linux-x64.tar.gz
     verify: download
     digest:
-      version: 11.0.100
-      source: 23077e91983c49db9de9c858773201e0b5a864efae91c6e686f272ef5cc6bbbb
-      sha256: 6fdb8822f47ccdba28f507dcd5d92e632d5b99cd27908d6838f0cc575be33baf
+      version: 11.0.101
+      source: eb8db08e31b19725f7c50ada7752eda48e7151c1c10bfedb7fb87b5bee07bf42
+      sha256: 1cd08a89c9ec94222d3f2fdcc20afa744e1350c3d1f05f491eb294b3a6ccaef4
   - name: dotnet-sdk-linux-arm64
     renovate: dotnet-version dotnet-sdk
     version: 11.0.101
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/${version}/dotnet-sdk-${version}-linux-arm64.tar.gz
     verify: download
     digest:
-      version: 11.0.100
-      source: 63c9d2d9002ce8b974bc7e4793df70144f3919e7bd8c5e6e76293207d8e5ba76
-      sha256: 699951697c76af6ba714fbbe9b45372d1f189d00f303a67ba2e90d53acf630b2
+      version: 11.0.101
+      source: 8e1cec1cefc35910de285199373f9c418dc89aa41bb99a675e33a6ed438821d6
+      sha256: 494a1a10199b0830bdad25655e14cffcb173b324571e3651498a50a2d91eb690
   - name: dotnet-sdk-darwin-arm64
     renovate: dotnet-version dotnet-sdk
     version: 11.0.101
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/${version}/dotnet-sdk-${version}-osx-arm64.tar.gz
     verify: download
     digest:
-      version: 11.0.100
-      source: 7b9e99c4893c03b3d7f1c7971f1bd083f26179d790a701df181656ea7f904852
-      sha256: a2e6635ffec544e9a7a98bde44d75bfbc71b2c19b33c3c088774ef2498edf380
+      version: 11.0.101
+      source: 494afbc78754ac8c8bac94ef6e277fd939bcbd4a366842c6e87dbf37d71cfd20
+      sha256: 16e112174b7fb592eee2d0acd1c1cc9191ff4f365fc1b16fb6c2f55ea82de041
   - name: dotnet-sdk-windows-amd64
     renovate: dotnet-version dotnet-sdk
     version: 11.0.101
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/${version}/dotnet-sdk-${version}-win-x64.zip
     verify: download
     digest:
-      version: 11.0.100
-      source: 36b0d952566bd1ec44f204be07147355ddae21cca6af73e9ed1f5f2b288b0f70
-      sha256: ae800f1fa1a6428e0d7c740bb745d9414f15334118c51e246dab9850b738fadd
+      version: 11.0.101
+      source: 954f0193edc186ae71ec74f9b670e8bb8c224837996d3de42386fdf13653ea05
+      sha256: de706aea182b1552e652f6e8827ccf0b8d6ee3e6ab52f924df6b2aebc34286e2
   - name: dotnet-sdk-windows-arm64
     renovate: dotnet-version dotnet-sdk
     version: 11.0.101
     url: https://builds.dotnet.microsoft.com/dotnet/Sdk/${version}/dotnet-sdk-${version}-win-arm64.zip
     verify: download
     digest:
-      version: 11.0.100
-      source: 9fcae146169241cc3a189b61d4b03f71814db0d08906153686f4ef99ac026886
-      sha256: f9a271f91ea25a65f7eb742269b0881f657ff35b2b485016d27e2cc7b27c1969
+      version: 11.0.101
+      source: dcdbff50f29a9152c11a301328b4624c361a9d04a73dc40b47ed0b53b0cfba82
+      sha256: 526d4888adc79ab826de0de9eb351891ac0d0f6b6cd452ef9adcb358481dad29
   # hadolint, at the commit a consumer's differential names, a master commit
   # and not a release: the archive is GitHub's tarball of it. Bumped by hand
   # (version and digest.version together), as foxenflac is.
