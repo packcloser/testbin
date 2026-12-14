@@ -37,7 +37,7 @@ case "$(uname -s)" in
     grep -q 'gitlab.alpinelinux.org/alpine/aports' "${bin}/SOURCE" || { echo "SOURCE does not say where the alpine packages' sources are" >&2; exit 1; }
     # Static: nothing of the host's is loaded.
     if command -v file > /dev/null; then
-      file -b "${hadolint}" | grep -q 'statically linked' || { echo "hadolint is not statically linked" >&2; exit 1; }
+      grep -q 'statically linked' <<< "$(file -b "${hadolint}")" || { echo "hadolint is not statically linked" >&2; exit 1; }
     fi
     ;;
   Darwin)
