@@ -261,28 +261,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.24.1/cargo-zigbuild-aarch64-apple-darwin.tar.xz",
-      "checksum": "E38D2A30AA8F4C27BF9E3CED266AAE1F47E4DBD6BE939852EC07D8662EEC408E",
+      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.25.0/cargo-zigbuild-aarch64-apple-darwin.tar.xz",
+      "checksum": "26C3350EEE726B1C99D70035B709B74B98D0C34D75B74C078972779E5B8A173D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.24.1/cargo-zigbuild-aarch64-pc-windows-msvc.zip",
-      "checksum": "88D7F482CAF2E740B794CC927237B2BD821AA606325BE318D7BDC96DCFC27FD7",
+      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.25.0/cargo-zigbuild-aarch64-pc-windows-msvc.zip",
+      "checksum": "4015876968D083AAB571DAF1CE361DE1C56EFC8D6E6BB5B698A645D353F4EF2D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.24.1/cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz",
-      "checksum": "70BB4C9CC71A6D16211B9079996E3CD588671053312ADEFF4D043499ED887601",
+      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.25.0/cargo-zigbuild-aarch64-unknown-linux-gnu.tar.xz",
+      "checksum": "2AC02979554F9EF6CA8506E200294D5CC4EEF9C641B56EA0826DD115D5B635F0",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.24.1/cargo-zigbuild-x86_64-pc-windows-msvc.zip",
-      "checksum": "7F660482F8DADA6DFCD495BFC52A4C4F0CF6B2E01AC9740811855A1DE7C4F60A",
+      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.25.0/cargo-zigbuild-x86_64-pc-windows-msvc.zip",
+      "checksum": "14FBE2081CEF92567C09922CBCD7F6C16A72FA65677C1848F88333BF81B0575C",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.24.1/cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz",
-      "checksum": "32581C8E13F27A807BB244AAAAC870522F5B51263C766CF77B1A99771CE9FA5C",
+      "id": "github_release/github.com/rust-cross/cargo-zigbuild/v0.25.0/cargo-zigbuild-x86_64-unknown-linux-gnu.tar.xz",
+      "checksum": "83011C374CD2186762F8A032C60F75938FFBCDC8D0FF2A2CCB82E36B2E96A0DF",
       "algorithm": "sha256"
     },
     {
