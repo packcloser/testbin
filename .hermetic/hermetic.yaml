@@ -37,5 +37,5 @@ packages:
   # rust-toolchain.toml pins; cargo-zigbuild links each target through zig.
   - name: rust-lang/rustup@1.29.3
     registry: local
-  - name: rust-cross/cargo-zigbuild@v0.24.1
+  - name: rust-cross/cargo-zigbuild@v0.25.0
   - import: ../.limen/hermetic.yaml
