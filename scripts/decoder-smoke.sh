@@ -44,7 +44,7 @@ for bps in "${depths[@]}"; do
   "${decoder}" "${work}/a-${bps}.flac" "${work}/out-${bps}.raw" 2> "${work}/stderr"
   cmp "${work}/in.raw" "${work}/out-${bps}.raw"
   frames=$((bytes * 8 / (bps * 2)))
-  tr -d '\r' < "${work}/stderr" | grep -qx "${name}: 2 channels, ${bps} bits, 44100 Hz, ${frames} frames" ||
+  grep -qx "${name}: 2 channels, ${bps} bits, 44100 Hz, ${frames} frames" <<< "$(tr -d '\r' < "${work}/stderr")" ||
     { cat "${work}/stderr" >&2; echo "${name}: ${bps}-bit: the stream's parameters are not on stderr" >&2; exit 1; }
   echo "${name}: ${bps}-bit round trip through flac identical"
 done

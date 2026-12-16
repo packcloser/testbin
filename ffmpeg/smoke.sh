@@ -46,7 +46,8 @@ if [ -n "${version}" ]; then
   esac
 fi
 # What was built is LGPL: the configuration says so itself.
-if "${ffmpeg}" -version | grep -q -e '--enable-gpl' -e '--enable-nonfree'; then
+configuration="$("${ffmpeg}" -version)"
+if grep -q -e '--enable-gpl' -e '--enable-nonfree' <<< "${configuration}"; then
   fail "the build enables GPL or nonfree parts"
 fi
 
