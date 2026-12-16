@@ -48,9 +48,9 @@ pins:
     url: https://github.com/esphome-libs/micro-flac/archive/refs/tags/v${version}.tar.gz
     verify: download
     digest:
-      version: 0.3.2
-      source: 324d1675c126cad0a7e2902a5a38813f41870e3abe6cf333b61dd914032fb37f
-      sha256: 3989b1302183d4748e731c33c5f4f7fc59e137da968aa5fc36ba3576cb9a2db2
+      version: 0.4.0
+      source: 200ff69d18ff51b902e6db108a86086be7d6b880716c7ebaec840be199afc375
+      sha256: de6a7c3091ec4f6b25b042ea809c07c99a2fd07b6cfa14ee6568cf3999b8e807
   # CUETools' release tag; its Flake encoder is built from the tag tarball.
   - name: cuetools
     renovate: github-tags gchudov/cuetools.net
