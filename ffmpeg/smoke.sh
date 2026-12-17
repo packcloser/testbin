@@ -123,6 +123,93 @@ lossy "aac" aac aac.m4a -c:a aac -b:a 128k
 lossy "libvorbis" vorbis a.ogg -c:a libvorbis -q:a 4
 lossy "libopus" opus a.opus -c:a libopus -b:a 96k
 
+# 32-bit float PCM, raw: what a consumer asks a DSD decode in. 16-bit samples
+# go through it and come back the same.
+run "${from16[@]}" -c:a pcm_f32le -f f32le ref32f.raw
+[ "$(size ref32f.raw)" -eq 352800 ] || fail "pcm_f32le gave $(size ref32f.raw) bytes, want 352800"
+run -f f32le -ar 44100 -ac 2 -i ref32f.raw -f s16le back.raw
+cmp -s ref16.raw back.raw || fail "pcm_f32le: the samples read back are not the samples written"
+echo "pcm_f32le: raw 32-bit float, read back to the samples written"
+
+# DSD. FFmpeg has no DSD encoder and no muxer for its containers, so the two
+# files are written here, byte by byte: a second of DSD64 stereo, every byte
+# 0x69, which is silence. int <le|be> <bytes> <value>: the number in that
+# many bytes, in that order.
+int() {
+  local order=$1 n=$2 v=$3 out="" byte
+  while [ "${n}" -gt 0 ]; do
+    byte=$(printf '\\x%02x' $((v & 255)))
+    if [ "${order}" = le ]; then out+=${byte}; else out=${byte}${out}; fi
+    v=$((v >> 8))
+    n=$((n - 1))
+  done
+  printf '%b' "${out}"
+}
+silence() { head -c "$1" /dev/zero | tr '\0' '\151'; }
+# dsd <name> <file> <codec ffprobe names>: decoded as the consumer decodes it,
+# to 32-bit float at an eighth of the bit rate, it is the second it was.
+dsd() {
+  local name=$1 file=$2 codec=$3 bytes
+  probe "${file}" "${codec}"
+  run -i "${file}" -ar 352800 -ac 2 -f f32le -acodec pcm_f32le - > dsd.raw
+  bytes=$(size dsd.raw)
+  [ "${bytes}" -eq 2822400 ] || fail "${name}: decoded to ${bytes} bytes, want 2822400"
+  echo "${name}: ${file}, decoded to ${bytes} bytes of 32-bit float at 352800 Hz"
+}
+# DSF: a channel's bits in blocks of 4096 bytes, least significant bit first,
+# the last block padded; 87 blocks a channel hold the 352800 bytes.
+{
+  printf 'DSD '
+  int le 8 28
+  int le 8 712796
+  int le 8 0
+  printf 'fmt '
+  int le 8 52
+  int le 4 1
+  int le 4 0
+  int le 4 2
+  int le 4 2
+  int le 4 2822400
+  int le 4 1
+  int le 8 2822400
+  int le 4 4096
+  int le 4 0
+  printf 'data'
+  int le 8 712716
+  silence 712704
+} > a.dsf
+dsd "dsd in dsf" a.dsf dsd_lsbf_planar
+# DSDIFF: big-endian chunks, the channels' bytes interleaved, most
+# significant bit first.
+{
+  printf 'FRM8'
+  int be 8 705718
+  printf 'DSD '
+  printf 'FVER'
+  int be 8 4
+  int be 4 17104896
+  printf 'PROP'
+  int be 8 74
+  printf 'SND '
+  printf 'FS  '
+  int be 8 4
+  int be 4 2822400
+  printf 'CHNL'
+  int be 8 10
+  int be 2 2
+  printf 'SLFTSRGT'
+  printf 'CMPR'
+  int be 8 19
+  printf 'DSD '
+  int be 1 14
+  printf 'not compressed'
+  int be 1 0
+  printf 'DSD '
+  int be 8 705600
+  silence 705600
+} > a.dff
+dsd "dsd in dsdiff" a.dff dsd_msbf
+
 # A video stream and no audio, from the test pattern.
 run -f lavfi -i "testsrc=duration=1:size=160x120:rate=10" -c:v mpeg4 -an video.mp4
 probe video.mp4 mpeg4

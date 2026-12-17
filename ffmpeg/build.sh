@@ -164,11 +164,12 @@ autotools opus "${opus_src}" --disable-doc --disable-extra-programs --disable-rt
 
 # What is compiled in, by kind, by FFmpeg's names. The raw PCM muxers and
 # demuxers (-f s16le and its family) are named as the codecs are.
-pcm="pcm_s8,pcm_s16le,pcm_s24le,pcm_s32le"
+pcm="pcm_s8,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le"
 encoders="flac,alac,aac,libmp3lame,libvorbis,libopus,${pcm},mpeg4,rawvideo,wrapped_avframe"
-decoders="flac,alac,aac,mp3,mp3float,vorbis,opus,libopus,${pcm},mpeg4,rawvideo,wrapped_avframe"
+dsd="dsd_lsbf,dsd_msbf,dsd_lsbf_planar,dsd_msbf_planar"
+decoders="flac,alac,aac,mp3,mp3float,vorbis,opus,libopus,${pcm},${dsd},mpeg4,rawvideo,wrapped_avframe"
 muxers="flac,wav,mp3,ipod,mp4,mov,ogg,opus,matroska,${pcm},rawvideo,null"
-demuxers="flac,wav,mp3,mov,ogg,matroska,${pcm},rawvideo,aac"
+demuxers="flac,wav,mp3,mov,ogg,matroska,${pcm},dsf,iff,rawvideo,aac"
 parsers="flac,aac,mpegaudio,vorbis,opus,mpeg4video"
 filters="sine,anoisesrc,anullsrc,testsrc,pan,volume,amerge,amix,concat,afade,tremolo,dcshift,lowpass,alimiter,aresample,aformat,anull,format,null,scale,atrim,trim,asetpts,setpts,abuffer,abuffersink,buffer,buffersink"
 
