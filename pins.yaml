@@ -27,11 +27,10 @@ pins:
       source: ba4035b671d6891518cbf7b99eeeb418bca94a646e7528e4706f2c792f69e069
       sha256: bb1ba8d206d8bf2c2fb20d93f4ca4c592d4cbf4621fd7a7711529699c3298d14
   # libfoxenflac publishes no release: the pin is a commit, the archive GitHub's
-  # tarball of it. Renovate moves a commit through git-refs only as a branch
-  # plus a digest, and limen's pins.yaml manager captures the version alone, so
-  # a bump is made by hand (version and digest.version together).
+  # tarball of it. A bump is made by hand (version and digest.version
+  # together): given the repository, Renovate proposes its tags for a commit.
   - name: foxenflac
-    renovate: git-refs https://github.com/astoeckel/libfoxenflac
+    renovate: manual
     version: e491d2ec76709975f09d1820367a92a1772ccfb1
     url: https://github.com/astoeckel/libfoxenflac/archive/${version}.tar.gz
     verify: download
@@ -176,7 +175,7 @@ pins:
   # and not a release: the archive is GitHub's tarball of it. Bumped by hand
   # (version and digest.version together), as foxenflac is.
   - name: hadolint
-    renovate: git-refs https://github.com/hadolint/hadolint
+    renovate: manual
     version: 1d901b9c0b0d0445d19b1a9128d89fa55bb4604e
     url: https://github.com/hadolint/hadolint/archive/${version}.tar.gz
     verify: download
