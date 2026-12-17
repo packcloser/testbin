@@ -43,13 +43,13 @@ pins:
   - name: microflac
     renovate: github-tags esphome-libs/micro-flac
     extract-version: ^v(?<version>.*)$
-    version: 0.4.0
+    version: 0.4.1
     url: https://github.com/esphome-libs/micro-flac/archive/refs/tags/v${version}.tar.gz
     verify: download
     digest:
-      version: 0.4.0
-      source: 200ff69d18ff51b902e6db108a86086be7d6b880716c7ebaec840be199afc375
-      sha256: de6a7c3091ec4f6b25b042ea809c07c99a2fd07b6cfa14ee6568cf3999b8e807
+      version: 0.4.1
+      source: b6f291c6d634c04f940d85e068ed9054b6bf3f731570be9c61f229e8028f6ad6
+      sha256: 6c2711f1a9f4ab0bfd4da238573baf26ff2027e2557dc46c47d0a633bd598841
   # CUETools' release tag; its Flake encoder is built from the tag tarball.
   - name: cuetools
     renovate: github-tags gchudov/cuetools.net
