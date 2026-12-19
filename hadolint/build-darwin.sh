@@ -71,9 +71,15 @@ sed -i '' '/^ *zlib /s/+pkg-config/-pkg-config/' cabal.project.freeze
 export CABAL_DIR="${root}/cabal"
 # The index is fetched once: the plan is resolved at a pinned state of
 # Hackage, and a kept index that does not reach it gives another plan, which
-# stops the build just below.
+# stops the build just below. Fetched, it is asked for again when Hackage
+# does not answer.
 if [ ! -f "${CABAL_DIR}/packages/hackage.haskell.org/01-index.tar" ]; then
-  cabal update > "${root}/cabal-update.log" 2>&1 || { cat "${root}/cabal-update.log" >&2; exit 1; }
+  tries=1
+  until cabal update > "${root}/cabal-update.log" 2>&1; do
+    [ "${tries}" -lt 5 ] || { cat "${root}/cabal-update.log" >&2; exit 1; }
+    tries=$((tries + 1))
+    sleep 30
+  done
 fi
 cp cabal.project.freeze "${root}/freeze.committed"
 cabal freeze > /dev/null
