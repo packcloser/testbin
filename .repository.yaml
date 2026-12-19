@@ -1,0 +1,12 @@
+description: "Test-only builds of third-party tools other repositories need in their tests: FLAC encoders and decoders, FFmpeg, xz, erofs-utils, hadolint. Built from pinned sources, attested. Not supported packages."
+topics:
+  - cross-compilation
+  - erofs
+  - ffmpeg
+  - flac
+  - hadolint
+  - supply-chain
+  - test-fixtures
+  - testing
+  - xz
+  - zig
