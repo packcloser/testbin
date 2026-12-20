@@ -86,7 +86,18 @@ cp /in/recipe/cabal.project.local /build/src/cabal.project.local
 cp /in/recipe/cabal.project.freeze /build/src/cabal.project.freeze
 cd /build/src
 export CABAL_DIR=/build/cabal
-cabal update > /build/cabal-update.log 2>&1 || { cat /build/cabal-update.log >&2; exit 1; }
+# The index is fetched once: the plan is resolved at a pinned state of
+# Hackage, and a kept index that does not reach it gives another plan, which
+# stops the build just below. Fetched, it is asked for again when Hackage
+# does not answer.
+if [ ! -f "${CABAL_DIR}/packages/hackage.haskell.org/01-index.tar" ]; then
+  tries=1
+  until cabal update > /build/cabal-update.log 2>&1; do
+    [ "${tries}" -lt 5 ] || { cat /build/cabal-update.log >&2; exit 1; }
+    tries=$((tries + 1))
+    sleep 30
+  done
+fi
 # The freeze file is the whole plan: resolved again, nothing in it moves.
 cp cabal.project.freeze /build/freeze.committed
 cabal freeze > /dev/null
