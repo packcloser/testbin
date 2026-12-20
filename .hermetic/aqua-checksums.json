@@ -346,28 +346,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/static.rust-lang.org/rustup/archive/1.29.3/aarch64-apple-darwin/rustup-init",
-      "checksum": "63752A1919A3A4793173EC70F8F212621A7CE38BA6A246095984482F4DE20F9F",
+      "id": "http/static.rust-lang.org/rustup/archive/1.29.4/aarch64-apple-darwin/rustup-init",
+      "checksum": "217D1F3386B158FA54C14E234BF59B060ABFB955D511E2603E94ACE0467796F8",
       "algorithm": "sha256"
     },
     {
-      "id": "http/static.rust-lang.org/rustup/archive/1.29.3/aarch64-pc-windows-msvc/rustup-init.exe",
-      "checksum": "407E0D72F81D26A01F9D032B8317908CBB2917BA22765474B682B41390792AD9",
+      "id": "http/static.rust-lang.org/rustup/archive/1.29.4/aarch64-pc-windows-msvc/rustup-init.exe",
+      "checksum": "0D1C9C7694CC96D5D578FBC014B0DAD3EE9672759A8647E2DB36198BA9FA8297",
       "algorithm": "sha256"
     },
     {
-      "id": "http/static.rust-lang.org/rustup/archive/1.29.3/aarch64-unknown-linux-gnu/rustup-init",
-      "checksum": "9F608C142E0E38A78957D0661BA1DFAF0B6FB37184CFAA4B9A0AA57AF6184282",
+      "id": "http/static.rust-lang.org/rustup/archive/1.29.4/aarch64-unknown-linux-gnu/rustup-init",
+      "checksum": "62688ED6E38D7331725D3D7D6029811188350BE85D74F07F6EDF22929A8A9125",
       "algorithm": "sha256"
     },
     {
-      "id": "http/static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe",
-      "checksum": "38027D51D69A5D05493627A0634DBEA52D6CD793C8F072D2373D3F4163EEC7DB",
+      "id": "http/static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc/rustup-init.exe",
+      "checksum": "0DC87B5146CAE6CC2F7DD73BA0C44D5937CDBB50B3937D6A5BB3B9A8F303876B",
       "algorithm": "sha256"
     },
     {
-      "id": "http/static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init",
-      "checksum": "B1C8CB14E30889E7E2999E6B69E62D9E9B9FFC0F4DF8180564D306D9680E6C55",
+      "id": "http/static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init",
+      "checksum": "DD881CD289F588CAE10E098B675FE77E2DC66CBA7246A2EF2381F33A0F363C13",
       "algorithm": "sha256"
     },
     {

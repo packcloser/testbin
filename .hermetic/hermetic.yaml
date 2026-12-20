@@ -35,7 +35,7 @@ packages:
   - name: ziglang/zig@0.15.2
   # The Rust tools' toolchain (limen's book/rust.md): rustup installs what
   # rust-toolchain.toml pins; cargo-zigbuild links each target through zig.
-  - name: rust-lang/rustup@1.29.3
+  - name: rust-lang/rustup@1.29.4
     registry: local
   - name: rust-cross/cargo-zigbuild@v0.25.0
   - import: ../.limen/hermetic.yaml
