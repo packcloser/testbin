@@ -37,6 +37,7 @@ jobs:
       contents: read
     outputs:
       groups: ${{ steps.groups.outputs.groups }}
+      smoke: ${{ steps.smoke.outputs.smoke }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +48,10 @@ jobs:
         name: The build groups
         shell: bash
         run: echo "groups=$(just build-matrix)" >> "$GITHUB_OUTPUT"
+      - id: smoke
+        name: The smoke legs
+        shell: bash
+        run: echo "smoke=$(just release-plan | jq -c .smoke)" >> "$GITHUB_OUTPUT"
       # A release restores nothing from a cache. release.yaml is limen's
       # caller of the matrix lane, which restores none and starts each build
       # leg on a guard that sees the checkout and $LIMEN_BUILD; the tools
@@ -239,6 +244,38 @@ jobs:
           path: ${{ env.LIMEN_BUILD }}/kept
           key: ${{ steps.kept.outputs.cache-primary-key }}
 
+  # What the build lane made, run on the platform it was made for: the smoke
+  # legs of a release (release-plan), on this commit's archives. The verify
+  # legs run what they build themselves, and ffmpeg is not built on windows:
+  # without these legs its windows programs first ran in a release.
+  smoke:
+    needs: [plan, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        smoke: ${{ fromJSON(needs.plan.outputs.smoke) }}
+    name: smoke (${{ matrix.smoke.leg }})
+    runs-on: ${{ matrix.smoke.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install hermetic (pinned, verified)
+        uses: ./.github/actions/setup-hermetic
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist-build-*
+          path: ${{ env.LIMEN_BUILD }}/assets
+          merge-multiple: true
+      - name: Run what was built
+        shell: bash
+        env:
+          LEG: ${{ matrix.smoke.leg }}
+        run: just release-smoke "$LEG"
+
   # The two lanes' archives, one against the other: a published archive can be
   # checked by building it only if a build of its commit gives the same bytes.
   reproducible:
@@ -273,7 +310,7 @@ jobs:
   # runner list into every ruleset; this job collapses them to one stable
   # name. A project job joins `needs` and the assertion below.
   gate:
-    needs: [limen, plan, build, reproducible]
+    needs: [limen, plan, build, smoke, reproducible]
     # always(), and the result asserted explicitly. Without always() a failed
     # or cancelled dependency SKIPS this job instead of failing it, and a
     # skipped required check does not block a merge — branch protection that
@@ -291,8 +328,9 @@ jobs:
           LIMEN: ${{ needs.limen.result }}
           PLAN: ${{ needs.plan.result }}
           BUILD: ${{ needs.build.result }}
+          SMOKE: ${{ needs.smoke.result }}
           REPRODUCIBLE: ${{ needs.reproducible.result }}
         shell: bash
         run: |
-          printf 'limen: %s\nplan: %s\nbuild: %s\nreproducible: %s\n' "$LIMEN" "$PLAN" "$BUILD" "$REPRODUCIBLE"
-          [ "$LIMEN" = "success" ] && [ "$PLAN" = "success" ] && [ "$BUILD" = "success" ] && [ "$REPRODUCIBLE" = "success" ]
+          printf 'limen: %s\nplan: %s\nbuild: %s\nsmoke: %s\nreproducible: %s\n' "$LIMEN" "$PLAN" "$BUILD" "$SMOKE" "$REPRODUCIBLE"
+          [ "$LIMEN" = "success" ] && [ "$PLAN" = "success" ] && [ "$BUILD" = "success" ] && [ "$SMOKE" = "success" ] && [ "$REPRODUCIBLE" = "success" ]
