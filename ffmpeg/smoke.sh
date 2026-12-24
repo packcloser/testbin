@@ -145,7 +145,9 @@ int() {
   done
   printf '%b' "${out}"
 }
-silence() { head -c "$1" /dev/zero | tr '\0' '\151'; }
+# No /dev/zero: git-bash's path conversion hands it to a native windows head
+# as a path that does not exist.
+silence() { printf '%*s' "$1" '' | tr ' ' '\151'; }
 # dsd <name> <file> <codec ffprobe names>: decoded as the consumer decodes it,
 # to 32-bit float at an eighth of the bit rate, it is the second it was.
 dsd() {
