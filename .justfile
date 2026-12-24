@@ -489,8 +489,8 @@ ffmpeg +targets: (_fetch "ffmpeg") (_fetch "lame") (_fetch "libogg") (_fetch "li
 # Build ffmpeg and ffprobe for this host and run them through what their
 # consumers run. Not on a windows host: the five build systems need make,
 # which a windows runner's shell has not; the windows programs are
-# cross-built on linux like every other, and run on windows by the release's
-# smoke legs.
+# cross-built on linux like every other, and run on windows by the smoke
+# legs, CI's and the release's.
 ffmpeg-test:
     #!/usr/bin/env bash
     set -euo pipefail
