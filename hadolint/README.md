@@ -3,7 +3,7 @@
 `hadolint` from [hadolint/hadolint](https://github.com/hadolint/hadolint), built for linux amd64
 and arm64, static on musl, and for macOS arm64, from the commit `pins.yaml` pins: a commit of
 upstream's master, not a release. A consumer runs it as an oracle against that exact commit. The binary prints the
-version of upstream's last release (`Haskell Dockerfile Linter 2.15.1`), which is not the pin:
+version of upstream's last release (`Haskell Dockerfile Linter 2.17.0`), which is not the pin:
 the pin is the commit, and the archive's `SOURCE` file names it.
 
 GHC compiles for the machine it runs on, so each platform is built on a runner of it. There
@@ -15,8 +15,7 @@ pinned GHC and cabal-install on the host (macOS 15 or later: the build reads cab
 the system's `jq`), one `cabal build`, no container. macOS has no static C
 library, so the binary is linked against five libraries the system ships (`darwin-linked`; the
 build measures the list and stops when it is another), found with the system's own tools alone.
-The plan is the linux one but for one flag: the `zlib` package finds the C library by name,
-since macOS ships it with no pkg-config. cabal's directory is written into the binary, so the
+The plan is the linux one. cabal's directory is written into the binary, so the
 build runs at one path on every machine. Stripped, the binary is signed again, ad hoc: an arm64
 Mac runs nothing whose signature does not match it.
 

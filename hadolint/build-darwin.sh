@@ -63,11 +63,6 @@ cp -R "${src}/." "${root}/src/"
 # resolves the same plan on macOS, and the build stops if it would not.
 cp "${here}/cabal.project.local" "${here}/cabal.project.freeze" "${root}/src/"
 cd "${root}/src"
-# But for one flag: the freeze file has the zlib package ask pkg-config for
-# the C library, and macOS ships zlib with no pkg-config and no description
-# of it. Without the flag the package links the system's libz by name.
-grep -q '^ *zlib .*+pkg-config' cabal.project.freeze || { echo "hadolint: the freeze file no longer sets zlib's pkg-config flag: read build-darwin.sh" >&2; exit 1; }
-sed -i '' '/^ *zlib /s/+pkg-config/-pkg-config/' cabal.project.freeze
 export CABAL_DIR="${root}/cabal"
 # The index is fetched once: the plan is resolved at a pinned state of
 # Hackage, and a kept index that does not reach it gives another plan, which

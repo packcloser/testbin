@@ -176,13 +176,13 @@ pins:
   # (version and digest.version together), as foxenflac is.
   - name: hadolint
     renovate: manual
-    version: 1d901b9c0b0d0445d19b1a9128d89fa55bb4604e
+    version: 1e102c0188d9fd76cb9f9ab34273a7d2ed7b3c44
     url: https://github.com/hadolint/hadolint/archive/${version}.tar.gz
     verify: download
     digest:
-      version: 1d901b9c0b0d0445d19b1a9128d89fa55bb4604e
-      source: 7a4dfb1df7874032a8161ca8a508a1336b4b4eefbbd3c4810706701275a2f526
-      sha256: a202e925d7fb5211ac23cc418d8d9a0509962fcedd04dc27e3ff05840d2ec0fc
+      version: 1e102c0188d9fd76cb9f9ab34273a7d2ed7b3c44
+      source: 05c27e8ca0b26a696841863e3168d514025cfaf6e3de1a41679875341ce31869
+      sha256: 0a51b57c7d800eaef4b15d41d79e7da3812f0ff8dde6544107abc0e5c25bdb60
   # The compiler hadolint is built with, the release its own workflows
   # install: GHC's build for musl, one entry an architecture, each tarball
   # signed by the release's manager. Moved by hand with hadolint: the freeze
