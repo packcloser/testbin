@@ -32,7 +32,7 @@ packages:
   # Every other tool limen requires comes from the import, at the versions
   # this limen pins: a limen bump changes that file, never this list
   # (book/tooling.md).
-  - name: ziglang/zig@0.15.2
+  - name: ziglang/zig@0.17.1
   # The Rust tools' toolchain (limen's book/rust.md): rustup installs what
   # rust-toolchain.toml pins; cargo-zigbuild links each target through zig.
   - name: rust-lang/rustup@1.29.4

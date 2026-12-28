@@ -71,12 +71,6 @@
 #ifndef S_ISSOCK
 #define S_ISSOCK(m) (((m) & 0xF000) == 0xC000)
 #endif
-static inline char* strndup(const char* s, size_t n) {
-  size_t len = strnlen(s, n);
-  char* result = malloc(len + 1);
-  if (result) { memcpy(result, s, len); result[len] = 0; }
-  return result;
-}
 static inline char* realpath(const char* path, char* resolved) {
   char* buf = resolved;
   if (!buf) buf = malloc(260);

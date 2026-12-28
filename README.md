@@ -35,8 +35,9 @@ Graphviz's `dot` was built here through v0.5.2. It is built by
 - **One host builds every platform.** The C toolchain is zig (`zig cc`), pinned in
   `.hermetic/hermetic.yaml`, and the Rust tools link through it (limen's Rust lanes, the
   toolchain pinned by `rust-toolchain.toml`), with the target always explicit: linux (static,
-  musl) and windows, amd64 and arm64, and darwin arm64, cross-compiled from any of them. No runner
-  package manager, no container. One exception: `hadolint` is a Haskell program, which nothing
+  musl) and windows, amd64 and arm64, and darwin arm64 (macOS 15 and later), cross-compiled from
+  any of them. No runner package manager, no container. One exception: `hadolint` is a Haskell
+  program (its macOS is the runner's), which nothing
   here cross-compiles; it is built on a runner of each platform it has, in a container on
   linux and on the host on macOS, and not yet for windows ([`hadolint/`](hadolint/)).
 - **Third-party source only.** Everything here builds an upstream project's own sources,
