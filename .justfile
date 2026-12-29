@@ -150,6 +150,14 @@ release-smoke leg *version:
             *) "${tool}/smoke.sh" "${unpacked}/${tool}-${platform}" "${flac}" ;;
         esac
     done
+    # What zig links, C or Rust, records the macOS its target names.
+    if [ "${platform}" = darwin-arm64 ]; then
+        floored=()
+        for tool in flac microflac drflac foxenflac xz erofs claxon symphonia ffmpeg; do
+            floored+=("${unpacked}/${tool}-${platform}")
+        done
+        scripts/macos-floor.sh 15.0 "${floored[@]}"
+    fi
 
 # goreleaser's before hook: what it is handed is the whole release and
 # nothing else, an archive for every tool and platform it is built for, each
@@ -515,7 +523,7 @@ claxon +targets:
         triples+=("$(just _rust-target "${platform}")")
     done
     CARGO_ENCODED_RUSTFLAGS=$(just _rust-remap)
-    export CARGO_ENCODED_RUSTFLAGS
+    export CARGO_ENCODED_RUSTFLAGS MACOSX_DEPLOYMENT_TARGET=15.0
     just do build rust targets "${triples[@]}"
     version=$(just _crate-version claxon)
     licence=$(echo "${LIMEN_BUILD}"/cargo/registry/src/*/"claxon-${version}/license")
@@ -554,7 +562,7 @@ symphonia +targets:
         triples+=("$(just _rust-target "${platform}")")
     done
     CARGO_ENCODED_RUSTFLAGS=$(just _rust-remap)
-    export CARGO_ENCODED_RUSTFLAGS
+    export CARGO_ENCODED_RUSTFLAGS MACOSX_DEPLOYMENT_TARGET=15.0
     just do build rust targets "${triples[@]}"
     mkdir -p "${LIMEN_BUILD}/dist"
     for platform in "$@"; do
@@ -949,13 +957,18 @@ _crate-closure member:
             for (c in seen) if (c in registry) print c "-" version[c]
         }' Cargo.lock | sort
 
-# The zig target of a platform: musl on linux (static), the GNU ABI on windows.
+# The zig target of a platform: musl on linux (static), the GNU ABI on windows,
+# and on macOS the oldest system a tool runs on, the one CI's macOS lane
+# runs, named: left out, it is whatever the pinned zig defaults to, and
+# moves with a zig bump
+# (scripts/macos-floor.sh reads it back). The Rust lane links through zig and
+# takes the same from MACOSX_DEPLOYMENT_TARGET.
 _zig-target platform:
     #!/usr/bin/env bash
     case "{{ platform }}" in
         linux-amd64) echo x86_64-linux-musl ;;
         linux-arm64) echo aarch64-linux-musl ;;
-        darwin-arm64) echo aarch64-macos ;;
+        darwin-arm64) echo aarch64-macos.15.0 ;;
         windows-amd64) echo x86_64-windows-gnu ;;
         windows-arm64) echo aarch64-windows-gnu ;;
         *) echo "unknown platform {{ platform }} (one of {{ platforms }})" >&2; exit 1 ;;

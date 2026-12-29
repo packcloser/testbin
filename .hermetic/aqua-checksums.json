@@ -371,28 +371,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/ziglang.org/download/0.15.2/zig-aarch64-linux-0.15.2.tar.xz",
-      "checksum": "958ED7D1E00D0EA76590D27666EFBF7A932281B3D7BA0C6B01B0FF26498F667F",
+      "id": "http/ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz",
+      "checksum": "A1546D5646EB184437918D6635CA6B762A0E889EAC09CEF720EE7A1ED3FE7795",
       "algorithm": "sha256"
     },
     {
-      "id": "http/ziglang.org/download/0.15.2/zig-aarch64-macos-0.15.2.tar.xz",
-      "checksum": "3CC2BAB367E185CDFB27501C4B30B1B0653C28D9F73DF8DC91488E66ECE5FA6B",
+      "id": "http/ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz",
+      "checksum": "75F1BC7A1E9852F17EC9A0C1895F767C4EC56D46BC8A834920EECE1D0359DD8D",
       "algorithm": "sha256"
     },
     {
-      "id": "http/ziglang.org/download/0.15.2/zig-aarch64-windows-0.15.2.zip",
-      "checksum": "B926465F8872BF983422257CD9EC248BB2B270996FBE8D57872CCA13B56FC370",
+      "id": "http/ziglang.org/download/0.17.1/zig-aarch64-windows-0.17.1.zip",
+      "checksum": "4789895BDB1E312A2EA73B2A7C0A0CC8D2AB62BA6976E834A7C54CF443377C15",
       "algorithm": "sha256"
     },
     {
-      "id": "http/ziglang.org/download/0.15.2/zig-x86_64-linux-0.15.2.tar.xz",
-      "checksum": "02AA270F183DA276E5B5920B1DAC44A63F1A49E55050EBDE3AECC9EB82F93239",
+      "id": "http/ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz",
+      "checksum": "3581863E3CBCFD0FCE0EFC682CE7E9E93DA96668A977791D356A26D2A7E9B17A",
       "algorithm": "sha256"
     },
     {
-      "id": "http/ziglang.org/download/0.15.2/zig-x86_64-windows-0.15.2.zip",
-      "checksum": "3A0ED1E8799A2F8CE2A6E6290A9FF22E6906F8227865911FB7DDEDC3CC14CB0C",
+      "id": "http/ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip",
+      "checksum": "B03F477A1943673E02ACA0F570E8030DFFD536CE1F45CBC4D3326EC31159562E",
       "algorithm": "sha256"
     },
     {

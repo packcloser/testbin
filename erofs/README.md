@@ -24,7 +24,8 @@ writes. With it `mkfs.erofs` also takes `-zlibdeflate`, erofs-utils' second defl
   own macros.
 - `patches/` are applied to the unpacked release before the build. They make the windows build
   work: the file and tar paths MinGW handles differently, a blocking stdin and `lseek` on a pipe,
-  all behind `_WIN32`. Three changes reach every platform, each a no-op where the types are
+  and scratch data kept in a temporary file, never 1 TiB past the image's end (a file is not
+  sparse on windows unless asked to be), all behind `_WIN32`. Three changes reach every platform, each a no-op where the types are
   already wide enough: pointers cast through `uintptr_t` instead of `unsigned long` (32 bits on
   windows, 64 on the linux and darwin targets), a `REG_NOMATCH` defined only where `regex.h`
   lacks it, and a tar entry's owner and group carried in 32-bit fields instead of `uid_t` and
