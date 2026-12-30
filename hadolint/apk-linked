@@ -5,7 +5,7 @@
 # are installed and nothing is taken from them. Each package here has its
 # licence in the archive's NOTICES and its source in SOURCE, so a line that
 # moves here is read again there.
-musl-dev 1.2.6-r3
+musl-dev 1.2.6-r5
 gmp-static 6.3.0-r4
 gcc 15.2.0-r5
 libgcc-static 15.2.0-r5
