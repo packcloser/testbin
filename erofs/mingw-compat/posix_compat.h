@@ -19,7 +19,11 @@
 #define NOMINMAX
 #endif
 
+/* rand_s is declared by stdlib.h only when asked for, before its first include. */
+#define _CRT_RAND_S
+
 #include <sys/stat.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>

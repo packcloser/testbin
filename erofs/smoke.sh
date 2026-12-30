@@ -36,12 +36,13 @@ cd "${work}"
 cp "${fixture}" fixture.tar
 # SOURCE_DATE_EPOCH, when set, overrides -T.
 unset SOURCE_DATE_EPOCH
-# mkfs.erofs makes its scratch files in $TMPDIR (/tmp without it): a native
-# windows binary needs a windows path there.
+# mkfs.erofs makes its scratch files in $TMPDIR (/tmp without it): here, to
+# see that it leaves none. A native windows binary needs a windows path.
+TMPDIR=${work}
 if command -v cygpath > /dev/null 2>&1; then
   TMPDIR=$(cygpath -m "${work}")
-  export TMPDIR
 fi
+export TMPDIR
 
 "${mkfs}" -V | head -n 1
 
@@ -83,3 +84,11 @@ done
 cat fixture.tar | "${mkfs}" "${common[@]}" -b4096 stdin.img
 cmp plain.img stdin.img
 echo "mkfs.erofs from a pipe: the same image as from the file"
+
+# Windows does not unlink an open file: the scratch files go when closed.
+left=$(find . -maxdepth 1 -name 'tmp.*')
+if [ -n "${left}" ]; then
+  echo "mkfs.erofs left scratch files: ${left}" >&2
+  exit 1
+fi
+echo "mkfs.erofs: no scratch file left"
